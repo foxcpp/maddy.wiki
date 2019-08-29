@@ -24,3 +24,17 @@ To make it actually work, configure maddy to lot to the file specified by the pa
 log stderr /var/log/maddy/maddy.log
 ```
 Make sure maddy does have the write access to the log directory.
+ 
+### Or configure fail2ban to use systemd log (recommended)
+
+maddy by default logs its messages to stderr. If it is running as as systemd unit, its output will be captured by systemd-journald.
+
+To make fail2ban use that output, add the following to the end of `jail.d/maddy`:
+```
+backend = systemd
+```
+
+This is the recommended approach since maddy currently doesn't support log file rotation (there is no way to tell maddy to reopen log file without restarting it). Note that not all fail2ban builds support that option, if you get the following error, then your build lacks systemd-journald support:
+```
+fail2banERROR NOK: ("Unknown backend systemd. Must be among ['pyinotify', 'gamin', 'polling'] or 'auto'",)
+```
