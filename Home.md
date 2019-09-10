@@ -6,5 +6,5 @@ Pages with `Dev:` prefix in name are meant for maddy developers and document how
 
 ## Pages
 
-* [fail2ban configuration](../fail2ban-configuration) - Configuration files for per-IP blocking of bruteforce attempts (you want this since maddy uses computationally-expensive hash function for passwords!)
-* [maddy and SQLite](../maddy-and-sqlite) - Explanation of adjustments made to the default SQLite configuration by maddy
+* [fail2ban configuration](wiki/fail2ban-configuration) - Configuration files for per-IP blocking of bruteforce attempts (you want this since maddy uses computationally-expensive hash function for passwords!)
+* [maddy and SQLite](wiki/maddy-and-sqlite) - Explanation of adjustments made to the default SQLite configuration by maddy
