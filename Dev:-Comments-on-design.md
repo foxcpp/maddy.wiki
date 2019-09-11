@@ -1,5 +1,3 @@
-# Comments on design
-
 This page describes the underlying reasoning for some of design choices made during maddy development.
 
 This page is WIP, the initial design discussions are scattered across issue tracker, IRC channel logs and etc. I'm slowly collecting the main facts here to help new contributors understand why things are done this way.
