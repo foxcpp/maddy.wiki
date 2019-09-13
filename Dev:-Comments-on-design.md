@@ -28,6 +28,8 @@ So here are how these problems are addressed in maddy design:
 
 Was added to remediate the maintenance burden when amount of modules that implement similar functionality will become big. Each module doesn't need to keep track of all modules that can interact with it, it simply looks up requested module by name and checks whether it can be used (e.g. whether it implements a certain interface).
 
+There is a single namespace due to Least Surprise Principle, no matter where you use the name, it will be refer to the same entity.
+
 ### State sharing
 
 Concept of "module instances" (aka configuration blocks) was [initially introduced](https://github.com/foxcpp/maddy/issues/15#issue-419221498) to address efficiency concerns. Initially, components of a single module were isolated and had no way to interact with each other. For example, there was no way for the part of storage implementation responsive for message delivery to notify the part of storage implementation responsive for providing mail access to clients about the new message. The solution was to put them back together. Now, with a single object managing certain resource that resource can be used more efficiently by sharing information between contexts where that resource is used.
