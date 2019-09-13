@@ -28,7 +28,7 @@ So here are how these problems are addressed in maddy design:
 
 Was added to remediate the maintenance burden when amount of modules that implement similar functionality will become big. Each module doesn't need to keep track of all modules that can interact with it, it simply looks up requested module by name and checks whether it can be used (e.g. whether it implements a certain interface).
 
-There is a single namespace due to Least Surprise Principle, no matter where you use the name, it will be refer to the same entity.
+There is a single namespace due to Least Surprise Principle: no matter where you use the name, it will be refer to the same entity.
 
 ### State sharing
 
