@@ -46,3 +46,17 @@ There was an argument on IRC about how this contradicts the principle of least s
 ### References
 
 - IRC logs of ##emersion channel (TODO, get them)
+
+## Checks and modificators
+
+### Single vs multiple interfaces
+
+Check and modificator interfaces were designed with "generic" implementations in mind. That is, implementations that can apply multiple independent transformations (e.g. think of check module implementing a milter protocol client).
+
+Putting things into separate interfaces would add a lot of boilerplate to keep track of what is implemented and what is not (possibly, with a big runtime cost). Putting things into separate modules will
+negate benefits of "state sharing" (single Unix socket connections pool for milter client, for example) explained in previous section.
+
+### Stateful vs stateless
+
+Each check or modificator is not used directly, instead, the new "state" object is created for each message. While most implementations will not do anything special with it (StatelessCheck wrapper was created to hide boilerplate required for state object management), some implementations that need to maintain internal state for some purposes will. As stated before, these interfaces were designed with 'generic' implementations in mind. Possible milter protocol client implementation would need to maintain a separate connection handle per each handled message. This is tricky (and error-prone) to do when there is no per-message context object, so that's why CheckState interface exists.
+
