@@ -47,7 +47,7 @@ Currently used solution is to allow creating new module instances right where th
 
 ## Implicit vs explicit configuration
 
-Initially, the idea was to have the minimal possible amount of lines in a configuration that users want in most cases. So, basically, if you don't tell maddy what to do, it will do something you probably want it do (get SMTP/IMAP listeners, SQL DB for messages, DKIM/DMRAC/etc verification, etc... all that mess for a typical mail server setup). This idea is based on how [Caddy](https://github.com/caddyserver/caddy) configuration works, where it is enough to specify the domain name to have it obtain a TLScertificate for you and configure HTTPS.
+Initially, the idea was to have the minimal possible amount of lines in a configuration that users want in most cases. So, basically, if you don't tell maddy what to do, it will do something you probably want it to do (get SMTP/IMAP listeners, SQL DB for messages, DKIM/DMRAC/etc verification, etc... all that mess for a typical mail server setup). This idea is based on how [Caddy](https://github.com/caddyserver/caddy) configuration works, where it is enough to specify the domain name to have it obtain a TLScertificate for you and configure HTTPS.
 
 There was an argument on IRC about how this contradicts the principle of least surprise: You can't know what maddy is going to do by just looking at its configuration. E-Mail is a much more complex technology than Web (HTTP). For example, strict DNS checks enabled by default may cause unexpected delivery failures.
 
