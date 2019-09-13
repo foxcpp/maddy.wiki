@@ -14,7 +14,15 @@ This page is WIP, the initial design discussions are scattered across issue trac
 
 Maddy exposes access to the technique called "dependency injection" to the user, this allows supporting a great amount of possible configurations with a reasonably simple framework. **Essentially, maddy becomes a set of buildings blocks that can be connected together in arbitrary ways to achieve wanted functionality.**
 
-Some concerns were risen about that exposure of internal logic to users. However, provided that most modules follow common rules and interact with each other in a predictable way, additional complexity added to the configuration by its modular nature is not that high.
+Many people call out "overflexibility" of existing e-mail stacks (e.g. postfix+dovecot) as their disadvantage. We believe that flexibility is not a problem on its own, but certain outcomes of not well-thought "flexible" design are:
+1. Multiple ways to do the same thing lead to confusion about differences.
+2. Unexpected interactions between components lead to confusion and make troubleshooting harder.
+
+So here are how these problems are addressed in maddy design:
+1. Avoid having multiple ways to do the same thing, design a single 80% good way to do it and be done with it.
+2. Draw a clear boundary between components and explain how they interact.
+3. Keep it simple, stupid.
+
 
 ### Global modules registry
 
