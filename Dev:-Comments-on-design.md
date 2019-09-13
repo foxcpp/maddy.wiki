@@ -12,11 +12,9 @@ This page is WIP, the initial design discussions are scattered across issue trac
 
 "Module", in terms of maddy, is a implementation of replaceable functionality that may be used by other code.
 
-A lot of software is designed with "internal" flexibility in mind to make it easier to extend it (e.g. add new features), but when it comes to configuration and options available to users (lets call it "external" flexibility), things are much more restricted, leading to less amount of use-cases covered by  it. [One of the goals](https://github.com/foxcpp/maddy/issues/15#issuecomment-472452723) of the modular design was to make "external" flexibility at least as high as "internal" flexibility is.
+Maddy exposes access to the technique called "dependency injection" to the user, this allows supporting a great amount of possible configurations with a reasonably simple framework. **Essentially, maddy becomes a set of buildings blocks that can be connected together in arbitrary ways to achieve wanted functionality.**
 
 Some concerns were risen about that exposure of internal logic to users. However, provided that most modules follow common rules and interact with each other in a predictable way, additional complexity added to the configuration by its modular nature is not that high.
-
-**Essentially, maddy becomes a set of buildings blocks that can be connected together in arbitrary ways to achieve wanted functionality.**
 
 ### Global modules registry
 
