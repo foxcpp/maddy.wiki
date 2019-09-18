@@ -23,7 +23,8 @@ To make it actually work, configure maddy to lot to the file specified by the pa
 ```
 log stderr /var/log/maddy/maddy.log
 ```
-Make sure maddy does have the write access to the log directory.
+Make sure maddy does have the write access to the log directory. With systemd unit provided by this repository, it will be created and configured by systemd, but maddy will not be able to write
+to other directories due to strict sandboxing configuration, take that into account.
  
 ### Or configure fail2ban to use systemd log (recommended)
 
