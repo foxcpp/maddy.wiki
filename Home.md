@@ -1,5 +1,3 @@
-# maddy wiki
-
 Here we collect useful articles about maddy configuration. The list of pages is below and in the side bar.
 
 ## User Wiki
