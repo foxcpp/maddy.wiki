@@ -9,17 +9,7 @@ locking contention which may be important for a typical mail server.
 
 maddy uses increased WAL autocheckpoint interval. This means that while maintaining a high write throughput, maddy will have to stop for a bit (0.5-1 second) every time 78 MiB is written to the DB (with default configuration it is 15 MiB).
 
-Note that when moving the database around you need to move WAL journal (`-wal`) and shared memory (`-shm`) files as well, otherwise some changes to the DB will be lost!
-
-## In-DB body storage
-
-By default, maddy stores the whole message body inside the database file. 
-
-- Body storage benefits from SQL transactional model, no additional bookkeeping is required for it.
-- Read performance is usually slightly higher for average message size (around 100 KiB)
-- Entire database is a single file (not counting the WAL journal) that is easy to move around.
-
-Optionally, it is possible to configure maddy to store messages in a file system directory. This is recommended mode of operation for server-based RDBMS due to networking overhead.
+Note that when moving the database around you need to move WAL journal (`-wal`) and shared memory (`-shm`) files as well, otherwise some changes to the DB will be lost.
 
 ## Query planner statistics
 
