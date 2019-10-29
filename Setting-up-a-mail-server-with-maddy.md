@@ -22,9 +22,11 @@ We have the script to automate installation from source so just use it:
 curl 'https://foxcpp.dev/maddy/get.sh' | bash
 ```
 
+It will leave `maddy-setup` directory lying around, you might want to keep it so you don't have to redownload and recompile everything on update.
+
 ## TLS certificates
 
-One thing that can't be automagically configured is TLS certs. If you already have them somewhere - use them, open maddy.conf and put the right paths in.
+One thing that can't be automagically configured is TLS certs. If you already have them somewhere - use them, open /etc/maddy/maddy.conf and put the right paths in.
 You need to make sure maddy can read them while running as unprivileged user (maddy never runs as root, even during start-up), one way to do so is to use ACLs (replace with your actual paths):
 ```
 $ sudo setfacl -R -m u:maddy:rX /etc/ssl/example.org.crt /etc/ssl/example.org.key
