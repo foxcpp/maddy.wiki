@@ -1,5 +1,3 @@
-_incomplete, sorry!_
-
 This is the practical guide on how to set up a mail server using maddy for personal use. It omits most of the technical details for brevity and just gives you the minimal list of things you need to be aware of and what to do to make stuff work.
 
 For purposes of clarity, these values are used in this tutorial instead as examples, wherever you see them, you need to replace them with your actual values:
@@ -14,16 +12,89 @@ Where to get a server to run maddy on is out of scope of this article. Any VPS (
 - Make sure your provider does not block SMTP traffic (25 TCP port). Most VPS providers don't do it, but some "cloud" providers (such as Google Cloud) do it, so you can't host your mail there.
 - ...
 
-## TLS certificates
-
-TBD: Provide explanation on where to get certs.
-
-Sorry, for now you are on your own for certificates management.
-
 ## Installing maddy
 
 Since there are currently no pre-compiled binaries for maddy, we are going to build it from source. Nothing scary, this is relatively easy to do with Go.
 
+We have the script to automate installation from source so just use it:
+
 ```
 curl 'https://foxcpp.dev/maddy/get.sh' | bash
 ```
+
+## TLS certificates
+
+One thing that can't be automagically configured is TLS certs. If you already have them somewhere - use them, open maddy.conf and put the right paths in.
+You need to make sure maddy can read them while running as unprivileged user (maddy never runs as root, even during start-up), one way to do so is to use ACLs (replace with your actual paths):
+```
+$ sudo setfacl -R -m u:maddy:rX /etc/ssl/example.org.crt /etc/ssl/example.org.key
+```
+
+### Let's Encrypt and certbot
+
+If you use certbot to manage your certificates, you can simply symlink
+/etc/maddy/certs into /etc/letsencrypt/live. maddy will pick the right
+certificate depending on domain you specified during installation.
+
+You still need to make keys readable for maddy, though:
+```
+$ sudo setfacl -R -m u:maddy:rX /etc/letsencrypt/{live,archive}
+```
+
+Additionally, it is a good idea to automatically restart
+maddy on certificate renewal.
+Put that into /etc/letsencrypt/renewal-hooks/post/restart:
+```shell
+#!/bin/bash
+systemctl restart maddy
+```
+And make it executable:
+```
+$ sudo chmod +x /etc/letsencrypt/renewal-hooks/post/restart
+```
+
+## First run
+
+```
+systemctl start maddy
+```
+
+Well, it should be running now, except that it is useless because we haven't configured DNS records.
+
+## DNS records
+
+How it is configured depends on your DNS provider (or server, if you run your own). Here is how your DNS zone should look like:
+```
+; Basic domain->IP records, you probably already have them.
+example.org.    A     10.2.3.4
+example.org.    AAAA  2001:beef::1
+
+; It says that "server example.org is handling messages for example.org".
+example.org.    MX    10 example.org
+
+; Use SPF to say that the servers in "MX" above are allowed to send email
+; for this domain, and nobody else.
+example.org.    TXT   "v=spf1 mx -all"
+
+; Opt-in into DMARC with permissive policy and request reports about broken
+; messages.
+_dmarc.example.org.    TXT    "v=DMARC1; p=none; ruf=postmaster@example.org"
+```
+
+And the last one, DKIM key, is a bit tricky. maddy generated a key for you on first start-up.
+You can find it in /var/lib/maddy/dkim-keys/example.org-default.dns.
+You need to put it in a TXT record for `default._domainkey.example.org` domain, like that:
+```
+default._domainkey.example.org    TXT   "v=DKIM1; k=ed25519; p=nAcUUozPlhc4VPhp7hZl+owES7j7OlEv0laaDEDBAqg="
+```
+
+## postmaster and other user accounts
+
+A mail server is useless without mailboxes, right? Unlike software like postfix and dovecot, maddy uses "virtual users" by default, meaning it doesn't care or know about system users.
+
+Here is the command to create virtual 'postmaster' account, it will prompt you for a password:
+```
+$ maddyctl users create postmaster
+```
+
+Btw, it is a good idea to learn what else maddyctl can do. Given non-standard structure of messages storage, maddyctl is the only one way to comfortably inspect it.
