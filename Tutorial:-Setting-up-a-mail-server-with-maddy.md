@@ -24,6 +24,8 @@ curl 'https://foxcpp.dev/maddy/get.sh' | bash
 
 It will leave `maddy-setup` directory lying around, you might want to keep it so you don't have to redownload and recompile everything on update.
 
+*Note:* If you can't / don't use this script for some reason, instructions for manual installation can be found [here](https://github.com/foxcpp/maddy/wiki/Manual-installation)
+
 ## TLS certificates
 
 One thing that can't be automagically configured is TLS certs. If you already have them somewhere - use them, open /etc/maddy/maddy.conf and put the right paths in.
