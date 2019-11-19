@@ -1,20 +1,20 @@
 This is the practical guide on how to set up a mail server using maddy for personal use. It omits most of the technical details for brevity and just gives you the minimal list of things you need to be aware of and what to do to make stuff work.
 
-For purposes of clarity, these values are used in this tutorial instead as examples, wherever you see them, you need to replace them with your actual values:
+For purposes of clarity, these values are used in this tutorial as examples, wherever you see them, you need to replace them with your actual values:
 * Domain: example.org
 * IPv4 address: 10.2.3.4
 * IPv6 address: 2001:beef::1
 
 ## Getting a server
 
-Where to get a server to run maddy on is out of scope of this article. Any VPS (virtual private server) will work fine for small configurations. However, there are few things to keep in mind:
+Where to get a server to run maddy on is out of the scope of this article. Any VPS (virtual private server) will work fine for small configurations. However, there are a few things to keep in mind:
 
 - Make sure your provider does not block SMTP traffic (25 TCP port). Most VPS providers don't do it, but some "cloud" providers (such as Google Cloud) do it, so you can't host your mail there.
 - ...
 
 ## Installing maddy
 
-Since there are currently no pre-compiled binaries for maddy, we are going to build it from source. Nothing scary, this is relatively easy to do with Go.
+Since there are currently no pre-compiled binaries for maddy, we are going to build it from the source. Nothing scary, this is relatively easy to do with Go.
 
 We have the script to automate installation from source so just use it:
 
@@ -38,7 +38,7 @@ $ sudo setfacl -R -m u:maddy:rX /etc/ssl/example.org.crt /etc/ssl/example.org.ke
 
 If you use certbot to manage your certificates, you can simply symlink
 /etc/maddy/certs into /etc/letsencrypt/live. maddy will pick the right
-certificate depending on domain you specified during installation.
+certificate depending on the domain you specified during installation.
 
 You still need to make keys readable for maddy, though:
 ```
@@ -85,7 +85,7 @@ example.org.    TXT   "v=spf1 mx -all"
 _dmarc.example.org.    TXT    "v=DMARC1; p=none; ruf=postmaster@example.org"
 ```
 
-And the last one, DKIM key, is a bit tricky. maddy generated a key for you on first start-up.
+And the last one, DKIM key, is a bit tricky. maddy generated a key for you on the first start-up.
 You can find it in /var/lib/maddy/dkim-keys/example.org-default.dns.
 You need to put it in a TXT record for `default._domainkey.example.org` domain, like that:
 ```
@@ -101,4 +101,4 @@ Here is the command to create virtual 'postmaster' account, it will prompt you f
 $ maddyctl users create postmaster
 ```
 
-Btw, it is a good idea to learn what else maddyctl can do. Given non-standard structure of messages storage, maddyctl is the only one way to comfortably inspect it.
+Btw, it is a good idea to learn what else maddyctl can do. Given the non-standard structure of messages storage, maddyctl is the only way to comfortably inspect it.
