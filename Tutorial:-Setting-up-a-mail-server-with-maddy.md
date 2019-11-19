@@ -74,7 +74,7 @@ example.org.    A     10.2.3.4
 example.org.    AAAA  2001:beef::1
 
 ; It says that "server example.org is handling messages for example.org".
-example.org.    MX    10 example.org
+example.org.    MX    10 example.org.
 
 ; Use SPF to say that the servers in "MX" above are allowed to send email
 ; for this domain, and nobody else.
