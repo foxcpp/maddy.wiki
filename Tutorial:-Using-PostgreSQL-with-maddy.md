@@ -1,5 +1,5 @@
-If you want to use PostgreSQL instead of SQLite 3 (e.g. you want better access
-concurrency), here is what you need to do:
+You have the option of using a PostgreSQL database for authentication and IMAP index.
+Here is what you need to do.
 
 1. Install, configure and start PostgreSQL server
 
