@@ -2,8 +2,9 @@ get.sh script does the following:
 - Makes sure you have a supported version of Go toolchain, if this is not the case - it downloads one.
 - Downloads and compiles maddy executables.
 - Installs maddy executables to /usr/local/bin.
-- Downloads and installs the systemd unit to /usr/local/lib/systemd.
-- Downloads and install the default configuration.
+- Installs the dist/ directory contents
+- Installs the man/ directory contents
+- Install the default configuration.
 - Creates maddy user and group.
 
 It is Linux-specific, users of other systems will have to use Manual installation.
@@ -19,4 +20,5 @@ Users can be set following environmental variables to control the exact behavior
 | PREFIX          | /usr/local            | Installation prefix. |
 | SYSTEMDUNITS    | $PREFIX/lib/systemd   | Directory to install systemd units to. |
 | CONFPATH        | /etc/maddy/maddy.conf | Path to write default configuration file to. |
+| FAIL2BANDIR     | /etc/fail2ban         | Path to install fail2ban configs to. |
 | SUDO            | sudo                  | Executable to call to elevate privileges during installation. |
