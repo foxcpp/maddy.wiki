@@ -102,3 +102,35 @@ $ maddyctl users create postmaster
 ```
 
 Btw, it is a good idea to learn what else maddyctl can do. Given the non-standard structure of messages storage, maddyctl is the only way to comfortably inspect it.
+
+## Optional: Install and use fail2ban
+
+The email world is full of annoying bots just like Web (these annoying scanners looking for PhpMyAdmin on your blog).
+fail2ban can help you get rid of them by temporary blocking offending IPs.
+
+1. Install the fail2ban package using your distribution package manager
+For Debian-based distributions:
+```
+apt-get install fail2ban
+```
+
+2. get.sh already installed necessary jail configuration files, but you have to enable them.
+Open /etc/fail2ban/jail.d/common.local (create one if needed) and add the following lines:
+```
+[maddy-auth]
+enabled = true
+
+[maddy-dictonary-attack]
+enabled = true
+```
+
+Now start or restart the fail2ban daemon:
+```
+systemctl restart fail2ban
+```
+
+Keep in mind that the maddy jail configuration uses a different much longer bantime value. This means users will get IP-banned for quite a long time (4 days) after 5 failed login attempts. You might want to change that to a smaller period by editing /etc/fail2ban/jail.d/common.local:
+```
+[maddy-auth]
+bantime = 1h
+```
