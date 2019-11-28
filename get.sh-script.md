@@ -19,6 +19,6 @@ Users can be set following environmental variables to control the exact behavior
 | MADDYVERSION    | master                | maddy version to download & install. |
 | PREFIX          | /usr/local            | Installation prefix. |
 | SYSTEMDUNITS    | $PREFIX/lib/systemd   | Directory to install systemd units to. |
-| CONFPATH        | /etc/maddy/maddy.conf | Path to write default configuration file to. |
+| CONFDIR         | /etc/maddy            | Path to write configuration files to. |
 | FAIL2BANDIR     | /etc/fail2ban         | Path to install fail2ban configs to. |
 | SUDO            | sudo                  | Executable to call to elevate privileges during installation. |
