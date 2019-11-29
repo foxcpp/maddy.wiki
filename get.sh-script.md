@@ -17,6 +17,7 @@ Users can be set following environmental variables to control the exact behavior
 | --------------- | --------------------- | --- |
 | GOVERSION       | 1.13.4                | Go toolchain version to download if the system toolchain is not compatible. |
 | MADDYVERSION    | master                | maddy version to download & install. |
+| DESTDIR         |                       | Interpret all paths as relative to this directory during installation. |
 | PREFIX          | /usr/local            | Installation prefix. |
 | SYSTEMDUNITS    | $PREFIX/lib/systemd   | Directory to install systemd units to. |
 | CONFDIR         | /etc/maddy            | Path to write configuration files to. |
