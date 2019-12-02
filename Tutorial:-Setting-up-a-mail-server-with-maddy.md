@@ -94,12 +94,14 @@ default._domainkey.example.org    TXT   "v=DKIM1; k=ed25519; p=nAcUUozPlhc4VPhp7
 
 ## postmaster and other user accounts
 
-A mail server is useless without mailboxes, right? Unlike software like postfix and dovecot, maddy uses "virtual users" by default, meaning it doesn't care or know about system users.
+A mail server is useless without mailboxes, right? Unlike software like postfix and dovecot, maddy uses "virtual users" by default, meaning it does not care or know about system users.
 
 Here is the command to create virtual 'postmaster' account, it will prompt you for a password:
 ```
-$ maddyctl users create postmaster
+$ maddyctl users create postmaster@example.org
 ```
+
+Note that account names include the domain. When authenticating in the mail client, full address should be specified as a username as well.
 
 Btw, it is a good idea to learn what else maddyctl can do. Given the non-standard structure of messages storage, maddyctl is the only way to comfortably inspect it.
 
