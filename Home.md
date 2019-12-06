@@ -1,1 +1,1 @@
-Here we collect useful articles about maddy configuration. The list of pages in the side bar.
+The user documentation is moved to https://foxcpp.dev/maddy
