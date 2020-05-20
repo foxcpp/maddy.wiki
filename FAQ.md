@@ -24,7 +24,10 @@ are fine with alpha-quality but extremely easy to deploy webmail.
 
 ## Is there a content filter (spam filter)?
 
-No. It should not be hard to integrate rspamd by calling `rspamc` command 
+No. maddy moves email messages around, it does not classify 
+them as bad or good with the notable exception of sender policies.
+
+It should not be hard to integrate rspamd by calling `rspamc` command 
 on delivery. Check 
 https://github.com/foxcpp/maddy/blob/master/dist/integration/rspamd.conf
 
