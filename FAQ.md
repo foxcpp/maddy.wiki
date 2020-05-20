@@ -15,38 +15,6 @@ the fact email cannot be easily abstracted behind some magic.
   relevant protocols.
 2. Implement a meaningful subset of IMAP for access to local storage.
 
-## Single server makes it unreliable. This is dumb!
-
-This is a compromise between ease of management and reliability. Several 
-measures are implemented in code base in attempt to reduce possible effect
-of bugs in one component. 
-
-Besides, you are not required to use a single process, it is easy to launch
-maddy with a non-default configuration path and connect multiple instances
-together using off-the-shelf protocols. 
-
-## maddy is bad name, it is almost impossible to Google!
-
-Call it Maddy Mail Server.
-
-## Can I do X with maddy?
-
-Ask on #maddy.
-
-maddy is less feature-packed than other SMTP/IMAP server 
-implementations but it is not completely useless for anything other than
-its default configuration.
-
-## Can you implement X?
-
-"Umbrella" projects like maddy are susceptible to scope 
-creep unless maintainers apply a lot of skepticism to proposed 
-features.
-
-If X is essential for providing email security or extends the space of useful 
-configurations significantly and does not require major design changes - then 
-we can talk, go to #maddy. Otherwise the likely answer is no.
-
 ## Is there a webmail?
 
 No. maddy handles email messages, not Web pages.
@@ -66,6 +34,34 @@ Each release change log mentions its "stability". One might say that
 maddy 0.2 is alpha quality, upcoming 0.3 would be considered beta quality 
 then.
 
+## Single server makes it unreliable. This is dumb!
+
+This is a compromise between ease of management and reliability. Several 
+measures are implemented in code base in attempt to reduce possible effect
+of bugs in one component. 
+
+Besides, you are not required to use a single process, it is easy to launch
+maddy with a non-default configuration path and connect multiple instances
+together using off-the-shelf protocols. 
+
+## Can I do X with maddy?
+
+Ask on #maddy.
+
+maddy is less feature-packed than other SMTP/IMAP server 
+implementations but it is not completely useless for anything other than
+its default configuration.
+
+## Can you implement X?
+
+"Umbrella" projects like maddy are susceptible to scope 
+creep unless maintainers apply a lot of skepticism to proposed 
+features.
+
+If X is essential for providing email security or extends the space of useful 
+configurations significantly and does not require major design changes - then 
+we can talk, go to #maddy. Otherwise the likely answer is no.
+
 Several people use it for personal email.
 
 ## Are you breaking things between releases?
@@ -79,3 +75,7 @@ benefit.
 
 When no more backward-incompatible changes will be needed. maddy releases follow
 Semantic Versioning 2.0.0 specification.
+
+## maddy is bad name, it is almost impossible to Google!
+
+Call it Maddy Mail Server.
