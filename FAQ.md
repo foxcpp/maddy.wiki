@@ -34,7 +34,7 @@ Each release change log mentions its "stability". One might say that
 maddy 0.2 is alpha quality, upcoming 0.3 would be considered beta quality 
 then.
 
-## Single procces makes it unreliable. This is dumb!
+## Single process makes it unreliable. This is dumb!
 
 This is a compromise between ease of management and reliability. Several 
 measures are implemented in code base in attempt to reduce possible effect
