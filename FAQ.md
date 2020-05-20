@@ -25,6 +25,10 @@ Besides, you are not required to use a single process, it is easy to launch
 maddy with a non-default configuration path and connect multiple instances
 together using off-the-shelf protocols. 
 
+## maddy is bad name, it is almost impossible to Google!
+
+Call it Maddy Mail Server.
+
 ## Can I do X with maddy?
 
 Ask on #maddy.
