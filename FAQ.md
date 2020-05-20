@@ -8,6 +8,13 @@ self-hosted email.
 No. It was intended to be one but developers quickly acknowledged
 the fact email cannot be easily abstracted behind some magic.
 
+## What is the scope of project?
+
+1. Implement a usable SMTP + Submission server that can both accept
+  and send email as secure as possible with todays state of 
+  relevant protocols.
+2. Implement a meaningful subset of IMAP for access to local storage.
+
 ## Single server makes it unreliable. This is dumb!
 
 This is a compromise between ease of management and reliability. Several 
@@ -42,6 +49,12 @@ No. maddy handles email messages, not Web pages.
 
 I suggest you to check out https://git.sr.ht/~emersion/alps if you
 are fine with alpha-quality but extremely easy to deploy webmail.
+
+## Is there a content filter (spam filter)?
+
+No. It should not be hard to integrate rspamd by calling `rspamc` command 
+on delivery. Check 
+https://github.com/foxcpp/maddy/blob/master/dist/integration/rspamd.conf
 
 ## Is it production-ready?
 
