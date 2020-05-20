@@ -37,6 +37,8 @@ Each release change log mentions its "stability". One might say that
 maddy 0.2 is alpha quality, upcoming 0.3 would be considered beta quality 
 then.
 
+Several people use it for personal email.
+
 ## Single process makes it unreliable. This is dumb!
 
 This is a compromise between ease of management and reliability. Several 
@@ -62,10 +64,8 @@ creep unless maintainers apply a lot of skepticism to proposed
 features.
 
 If X is essential for providing email security or extends the space of useful 
-configurations significantly and does not require major design changes - then 
+configurations significantly and does not require major design changes -
 we can talk, go to #maddy. Otherwise the likely answer is no.
-
-Several people use it for personal email.
 
 ## Are you breaking things between releases?
 
