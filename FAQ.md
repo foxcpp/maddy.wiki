@@ -8,6 +8,16 @@ self-hosted email.
 No. It was intended to be one but developers quickly acknowledged
 the fact email cannot be easily abstracted behind some magic.
 
+## How it compares to MailCow or Mail-In-The-Box?
+
+MailCow and MIAB are bundles of well-known email-related software configured 
+to work together. maddy is a single piece of software implementing subset of
+what MailCow and MIAB offer. The advantage of maddy is more uniform configuration
+system, more lightweight implementation and no dependency on Docker for deployment.
+Disadvantages are: maddy may have more bugs, has less functionality and lacks ecosystem
+support (you are not getting tons of tutorials from google). It also has no web-interface
+for administration. DB editing is currently done via CLI utility named maddyctl.
+
 ## What is the scope of project?
 
 1. Implement a usable SMTP + Submission server that can both accept
