@@ -1,1 +1,1 @@
-The user documentation is moved to https://foxcpp.dev/maddy
+The user documentation is moved to https://maddy.email
